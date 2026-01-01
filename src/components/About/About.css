@@ -1,0 +1,110 @@
+.about-section {
+    padding: 80px 20px;
+    background-color: var(--color-bg, #f5f5f7);
+    display: flex;
+    justify-content: center;
+}
+
+.about-container {
+    max-width: var(--spacing-container, 1200px);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.about-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.about-title {
+    font-size: 3.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+    max-width: 50%;
+    color: var(--color-text, #1d1d1f);
+    letter-spacing: -0.02em;
+}
+
+.about-description {
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.about-description p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary, #666);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.about-image-wrapper {
+    width: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 400px;
+}
+
+.about-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.about-card {
+    background-color: #fff;
+    border-radius: 32px;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--color-text, #1d1d1f);
+    letter-spacing: -0.03em;
+}
+
+.card-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary, #666);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .about-header {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .about-title {
+        max-width: 100%;
+        font-size: 2.5rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image-wrapper {
+        min-height: 300px;
+    }
+}

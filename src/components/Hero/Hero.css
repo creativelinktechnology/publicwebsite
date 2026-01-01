@@ -1,0 +1,76 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 20px 60px;
+    /* Top padding to account for fixed navbar */
+    text-align: center;
+    border-radius: 0 0 60px 60px;
+    background-color: #ffffff;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.6;
+    /* Low visibility for micro-interactions */
+}
+
+.ballpit-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    width: 100%;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    /* Responsive font size */
+    font-weight: 600;
+    /* Slightly lighter bold for that modern look */
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.title-icon {
+    display: inline-flex;
+    vertical-align: middle;
+    transform: translateY(-8px);
+    /* Adjust alignment with text */
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #333;
+    /* Darker for better visibility */
+    max-width: 600px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+}
+
+.hero-cta {
+    display: flex;
+    justify-content: center;
+}
+
+.cta-btn {
+    padding: 16px 32px;
+    font-size: 1.1rem;
+}

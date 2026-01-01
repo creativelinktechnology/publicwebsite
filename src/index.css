@@ -1,0 +1,59 @@
+:root {
+    /* Brand Palette */
+    --primary-green: #00612A;
+    --deep-blue: #145797;
+    --accent-red: #E30A16;
+    --sky-blue: #0082D7;
+    --highlight-yellow: #FEF300;
+
+    --soft-cyan: #00A5F8;
+    --muted-purple: #6C5A8B;
+    --light-green: #A9C84B;
+
+    --bg-light: #F7F9FC;
+    --text-dark: #0A0A0A;
+    --border-light: #E5E7EB;
+
+    /* Semantic Mapping */
+    --color-bg: var(--bg-light);
+    --color-text: var(--text-dark);
+
+    --color-primary: var(--deep-blue);
+    --color-secondary: var(--primary-green);
+
+    --color-accent: var(--highlight-yellow);
+    --color-accent-hover: #D9D000;
+    /* Darker shade for hover */
+
+    --color-nav-bg: var(--deep-blue);
+    --color-nav-text: #FFFFFF;
+
+    --font-main: 'Satoshi', sans-serif;
+    --spacing-container: 1200px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
