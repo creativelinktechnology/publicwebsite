@@ -1,9 +1,12 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Footer.css';
 import Marquee from '../Marquee/Marquee';
 import { ArrowUpRight } from 'lucide-react';
 
 const Footer = () => {
+    const navigate = useNavigate();
+
     return (
         <footer className="footer-section">
             <div className="footer-marquee-wrapper">
@@ -24,12 +27,16 @@ const Footer = () => {
                     Let's make something<br />
                     amazing together
                 </h2>
-                <button className="footer-cta-button">
+                <button className="footer-cta-button" onClick={() => navigate('/contact')}>
                     Book a call
                     <span className="icon-circle">
                         <ArrowUpRight size={18} />
                     </span>
                 </button>
+            </div>
+
+            <div className="footer-copyright">
+                <p>&copy; {new Date().getFullYear()} Creative Link. All rights reserved.</p>
             </div>
         </footer>
     );

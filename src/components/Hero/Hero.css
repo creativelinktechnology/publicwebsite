@@ -74,3 +74,26 @@
     padding: 16px 32px;
     font-size: 1.1rem;
 }
+
+/* Mobile Support */
+@media (max-width: 768px) {
+    .hero {
+        padding: 100px 20px 40px;
+        min-height: auto;
+        border-radius: 0 0 40px 40px;
+    }
+
+    .hero-background {
+        pointer-events: none;
+        /* Crucial: ensures touch events pass through to body for scrolling */
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        margin-bottom: 32px;
+    }
+}

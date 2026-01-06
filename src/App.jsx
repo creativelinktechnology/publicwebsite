@@ -1,23 +1,22 @@
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar/Navbar';
-import Hero from './components/Hero/Hero';
-import Stats from './components/Stats/Stats';
-import WhyUs from './components/WhyUs/WhyUs';
-import About from './components/About/About';
-import Clients from './components/Clients/Clients';
 import Footer from './components/Footer/Footer';
+import Home from './pages/Home';
+import Contact from './pages/Contact';
 
 function App() {
   return (
-    <main>
-      <Navbar />
-      <Hero />
-      <Stats />
-      <WhyUs />
-      <About />
-      <Clients />
-      <Footer />
-    </main>
+    <Router>
+      <main>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+        <Footer />
+      </main>
+    </Router>
   );
 }
 

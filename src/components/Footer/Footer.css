@@ -6,7 +6,7 @@
     display: flex;
     flex-direction: column;
     /* Determine height. Image shows it takes up good space. Let's give it some padding. */
-    padding-bottom: 120px;
+    padding-bottom: 20px;
     position: relative;
 }
 
@@ -127,5 +127,24 @@
 
     .footer-content {
         gap: 32px;
+    }
+}
+
+.footer-copyright {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.7;
+    margin-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    /* subtle divider */
+}
+
+@media (max-width: 768px) {
+    .footer-copyright {
+        font-size: 0.8rem;
+        padding-bottom: 20px;
     }
 }

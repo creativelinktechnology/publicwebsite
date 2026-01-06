@@ -1,19 +1,30 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './Hero.css';
 import Button from '../Button/Button';
 import { ArrowUpRight } from 'lucide-react';
 import Ballpit from '../Ballpit/Ballpit';
 
 const Hero = () => {
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth <= 768);
+        };
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+
     return (
         <section className="hero">
             <div className="hero-background">
                 <Ballpit
-                    count={100}
+                    count={isMobile ? 30 : 100} // Significantly reduce balls on mobile
                     gravity={0.5}
                     friction={0.995}
                     wallBounce={0.9}
-                    followCursor={true}
+                    followCursor={!isMobile} // Disable cursor follow on mobile
                     colors={[0x00612A, 0x145797, 0xE30A16, 0x0082D7, 0xFEF300, 0xffffff]}
                 />
             </div>
