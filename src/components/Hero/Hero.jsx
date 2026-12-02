@@ -40,7 +40,14 @@ const Hero = () => {
                 </p>
 
                 <div className="hero-cta">
-                    <Button icon={true} className="cta-btn">Call Us</Button>
+                    <Button
+                        icon={true}
+                        className="cta-btn"
+                        onClick={() => { window.location.href = 'tel:+9779861202517'; }}
+                        aria-label="Call us on +977 9861202517"
+                    >
+                        Call Us
+                    </Button>
                 </div>
             </div>
         </section>

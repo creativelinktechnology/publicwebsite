@@ -120,3 +120,11 @@
         padding: 30px;
     }
 }
+.card-details a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card-details a:hover {
+    text-decoration: underline;
+}

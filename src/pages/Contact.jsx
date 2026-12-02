@@ -21,8 +21,7 @@ const Contact = () => {
                             <div className="card-content">
                                 <h3>Phone</h3>
                                 <div className="card-details">
-                                    <p>01 5316913</p>
-                                    <p>01 5347765</p>
+                                    <p><a href="tel:+9779861202517">+977 9861202517</a></p>
                                 </div>
                             </div>
                         </div>
@@ -35,7 +34,7 @@ const Contact = () => {
                             <div className="card-content">
                                 <h3>Email</h3>
                                 <div className="card-details">
-                                    <p>creativelink@gmail.com</p>
+                                    <p><a href="mailto:manish@creativelinktechnology.com">manish@creativelinktechnology.com</a></p>
                                 </div>
                             </div>
                         </div>
