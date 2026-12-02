@@ -51,12 +51,11 @@
     position: relative;
     width: 100%;
     height: 300px;
-    margin-top: -20px;
 }
 
 .service-tag {
     position: absolute;
-    padding: 10px 24px;
+    padding: 10px 20px;
     border-radius: 100px;
     font-size: 1rem;
     font-weight: 500;
@@ -81,43 +80,39 @@
 
 /* Specific Positions */
 .tag-web-design {
-    top: 10%;
-    left: 25%;
-    transform: rotate(2deg);
-}
-
-.tag-social-media {
-    top: 32%;
-    left: 5%;
+    top: 2%;
+    left: 2%;
     transform: rotate(-3deg);
 }
 
+.tag-social-media {
+    top: 20%;
+    right: 2%;
+    transform: rotate(5deg);
+}
+
 .tag-marketing {
-    top: 30%;
-    right: 5%;
-    transform: rotate(12deg);
-    background-color: #000;
-    color: #fff;
+    top: 38%;
+    left: 6%;
+    transform: rotate(3deg);
 }
 
 .tag-paid-ads {
     top: 55%;
-    left: 28%;
-    transform: rotate(4deg);
+    right: 4%;
+    transform: rotate(-5deg);
 }
 
 .tag-branding {
-    top: 52%;
-    right: 10%;
-    transform: rotate(15deg);
+    top: 72%;
+    left: 22%;
+    transform: rotate(4deg);
 }
 
 .tag-content-creation {
-    bottom: 15%;
-    left: 15%;
-    transform: rotate(-2deg);
-    background-color: #000;
-    color: #fff;
+    top: 88%;
+    right: 6%;
+    transform: rotate(-3deg);
 }
 
 .star-icon {
@@ -130,35 +125,35 @@
     background-color: #000;
     border-radius: 50%;
     color: var(--highlight-yellow);
-    top: 55%;
-    left: 8%;
+    top: 72%;
+    left: 4%;
     transform: rotate(-10deg);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 /* Hover effects preserving rotation */
 .tag-web-design:hover {
-    transform: rotate(2deg) scale(1.1);
+    transform: rotate(-3deg) scale(1.06);
 }
 
 .tag-social-media:hover {
-    transform: rotate(-3deg) scale(1.1);
+    transform: rotate(5deg) scale(1.06);
 }
 
 .tag-marketing:hover {
-    transform: rotate(12deg) scale(1.1);
+    transform: rotate(3deg) scale(1.06);
 }
 
 .tag-paid-ads:hover {
-    transform: rotate(4deg) scale(1.1);
+    transform: rotate(-5deg) scale(1.06);
 }
 
 .tag-branding:hover {
-    transform: rotate(15deg) scale(1.1);
+    transform: rotate(4deg) scale(1.06);
 }
 
 .tag-content-creation:hover {
-    transform: rotate(-2deg) scale(1.1);
+    transform: rotate(-3deg) scale(1.06);
 }
 
 .star-icon:hover {
@@ -229,41 +224,68 @@
 }
 
 /* Review Card Styles */
-.review-card {
-    position: relative;
-    height: 100%;
-    width: 280px;
-    /* w-64 is approx 256px, bumped up slightly */
-    cursor: pointer;
-    overflow: hidden;
-    border-radius: 12px;
-    /* rounded-xl */
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    /* border-gray-950/[.1] */
-    background-color: rgba(0, 0, 0, 0.01);
-    /* bg-gray-950/[.01] */
-    padding: 16px;
-    transition: background-color 0.2s;
-    margin-right: 16px;
-    /* gap */
+.testimonial-title {
+    width: 100%;
+    padding: 40px 40px 0;
+    margin-bottom: 32px;
 }
 
-.review-card:hover {
-    background-color: rgba(0, 0, 0, 0.05);
-    /* hover:bg-gray-950/[.05] */
+.testimonial-rows {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 40px;
+}
+
+.review-card {
+    width: 300px;
+    margin-right: 16px;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--border-light);
+    background-color: var(--bg-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    white-space: normal;
+}
+
+.review-card-draft {
+    border-style: dashed;
+    background-color: #fff;
+}
+
+.review-card-draft .review-body {
+    color: #888;
+    font-style: italic;
+}
+
+.review-body {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-text);
 }
 
 .review-header {
     display: flex;
-    flex-direction: row;
     align-items: center;
     gap: 12px;
 }
 
 .review-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
     border-radius: 50%;
-    width: 32px;
-    height: 32px;
+    background-color: var(--deep-blue);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .review-info {
@@ -272,25 +294,33 @@
 }
 
 .review-name {
-    font-size: 0.875rem;
-    /* text-sm */
-    font-weight: 500;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: var(--color-text);
 }
 
 .review-username {
-    font-size: 0.75rem;
-    /* text-xs */
-    font-weight: 500;
-    color: rgba(0, 0, 0, 0.4);
+    font-size: 0.8rem;
+    color: rgba(0, 0, 0, 0.5);
 }
 
-.review-body {
-    margin-top: 8px;
-    font-size: 0.875rem;
-    /* text-sm */
-    color: var(--color-text);
-    line-height: 1.4;
+.clients-mini-card {
+    justify-content: flex-start;
+}
+
+.clients-mini-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.clients-mini-list span {
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--border-light);
+    background-color: var(--bg-light);
+    font-size: 0.9rem;
+    font-weight: 500;
 }
 
 .avatars {

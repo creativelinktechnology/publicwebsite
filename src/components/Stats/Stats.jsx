@@ -3,65 +3,50 @@ import './Stats.css';
 import { Sparkles } from 'lucide-react';
 
 import Marquee from '../Marquee/Marquee';
+import testimonials from '../../data/testimonials';
 
-const reviews = [
-    {
-        name: "Jack",
-        username: "@jack",
-        body: "I've never seen anything like this before. It's amazing. I love it.",
-        img: "https://avatar.vercel.sh/jack",
-    },
-    {
-        name: "Jill",
-        username: "@jill",
-        body: "I don't know what to say. I'm speechless. This is amazing.",
-        img: "https://avatar.vercel.sh/jill",
-    },
-    {
-        name: "John",
-        username: "@john",
-        body: "I'm at a loss for words. This is amazing. I love it.",
-        img: "https://avatar.vercel.sh/john",
-    },
-    {
-        name: "Jane",
-        username: "@jane",
-        body: "I'm at a loss for words. This is amazing. I love it.",
-        img: "https://avatar.vercel.sh/jane",
-    },
-    {
-        name: "Jenny",
-        username: "@jenny",
-        body: "I'm at a loss for words. This is amazing. I love it.",
-        img: "https://avatar.vercel.sh/jenny",
-    },
-    {
-        name: "James",
-        username: "@james",
-        body: "I'm at a loss for words. This is amazing. I love it.",
-        img: "https://avatar.vercel.sh/james",
-    },
-];
+// Only real, filled-in quotes go live. In development, empty entries show a
+// reminder card so it's obvious which client still needs to send a quote.
+const filled = testimonials.filter((t) => t.quote.trim());
+const showDrafts = import.meta.env.DEV && filled.length < testimonials.length;
+const items = showDrafts ? testimonials : filled;
 
-const firstRow = reviews.slice(0, reviews.length / 2);
-const secondRow = reviews.slice(reviews.length / 2);
+const initials = (text) =>
+    text
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0].toUpperCase())
+        .join('');
 
-const ReviewCard = ({ img, name, username, body }) => {
+const ReviewCard = ({ quote, name, role, company }) => {
+    const isDraft = !quote.trim();
+    const who = name || company;
     return (
-        <figure className="review-card">
+        <figure className={`review-card${isDraft ? ' review-card-draft' : ''}`}>
+            <blockquote className="review-body">
+                {isDraft
+                    ? `Waiting for a quote from ${company}. Add it in src/data/testimonials.js.`
+                    : `“${quote}”`}
+            </blockquote>
             <div className="review-header">
-                <img className="review-avatar" width="32" height="32" alt="" src={img} />
+                <span className="review-avatar">{initials(who)}</span>
                 <div className="review-info">
-                    <figcaption className="review-name">{name}</figcaption>
-                    <p className="review-username">{username}</p>
+                    <figcaption className="review-name">{who}</figcaption>
+                    <p className="review-username">
+                        {name ? [role, company].filter(Boolean).join(', ') : role}
+                    </p>
                 </div>
             </div>
-            <blockquote className="review-body">{body}</blockquote>
         </figure>
     );
 };
 
 const Stats = () => {
+    const half = Math.ceil(items.length / 2);
+    const firstRow = items.slice(0, half);
+    const secondRow = items.slice(half);
+
     return (
         <section className="stats-section">
             <div className="stats-container">
@@ -69,15 +54,15 @@ const Stats = () => {
                 <div className="stat-card services-card">
                     <h3 className="services-title">Services</h3>
                     <div className="tags-container">
-                        <span className="service-tag dark tag-web-design">Web Development</span>
-                        <span className="service-tag tag-social-media">App Deveopment</span>
-                        <span className="service-tag dark tag-marketing">Digital Marketing</span>
+                        <span className="service-tag dark tag-web-design">Software Development</span>
+                        <span className="service-tag tag-social-media">Web Development</span>
+                        <span className="service-tag dark tag-marketing">App Development</span>
                         <span className="star-icon">
                             <Sparkles size={20} fill="currentColor" />
                         </span>
-                        <span className="service-tag tag-paid-ads">Paid Ads</span>
-                        <span className="service-tag tag-branding">Graphic Design</span>
-                        <span className="service-tag dark tag-content-creation">Printing Services</span>
+                        <span className="service-tag tag-paid-ads">Drone Technology</span>
+                        <span className="service-tag tag-branding">Digital Marketing</span>
+                        <span className="service-tag dark tag-content-creation">Graphic Design</span>
                     </div>
                 </div>
 
@@ -93,22 +78,35 @@ const Stats = () => {
                     </div>
                 </div>
 
-                {/* Right Card: Testimonial Marquee */}
-                <div className="stat-card testimonial-card">
-                    <h3 className="services-title" style={{ width: '100%', padding: '16px 0 0 32px', marginBottom: '60px' }}>Testimonials</h3>
-                    <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                        <Marquee pauseOnHover duration="40s">
-                            {firstRow.map((review) => (
-                                <ReviewCard key={review.username} {...review} />
+                {/* Right Card: Testimonials (falls back to client names until quotes are added) */}
+                {items.length === 0 ? (
+                    <div className="stat-card clients-mini-card">
+                        <h3 className="services-title">Clients who trust us</h3>
+                        <div className="clients-mini-list">
+                            {testimonials.map((t) => (
+                                <span key={t.company}>{t.company}</span>
                             ))}
-                        </Marquee>
-                        <Marquee reverse pauseOnHover duration="40s">
-                            {secondRow.map((review) => (
-                                <ReviewCard key={review.username} {...review} />
-                            ))}
-                        </Marquee>
+                        </div>
                     </div>
-                </div>
+                ) : (
+                    <div className="stat-card testimonial-card">
+                        <h3 className="services-title testimonial-title">What clients say</h3>
+                        <div className="testimonial-rows">
+                            <Marquee pauseOnHover duration="45s">
+                                {firstRow.map((t) => (
+                                    <ReviewCard key={t.company + t.name} {...t} />
+                                ))}
+                            </Marquee>
+                            {secondRow.length > 0 && (
+                                <Marquee reverse pauseOnHover duration="45s">
+                                    {secondRow.map((t) => (
+                                        <ReviewCard key={t.company + t.name} {...t} />
+                                    ))}
+                                </Marquee>
+                            )}
+                        </div>
+                    </div>
+                )}
             </div>
         </section>
     );
