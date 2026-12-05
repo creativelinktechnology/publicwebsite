@@ -1,8 +1,8 @@
 import React from 'react';
-import { Link, useParams, useNavigate } from 'react-router-dom';
-import './Page.css';
+import { Link, useParams } from 'react-router-dom';
 import './Blog.css';
-import Button from '../components/Button/Button';
+import PageHeader from '../components/ui/PageHeader';
+import Button from '../components/ui/Button';
 import NotFound from './NotFound';
 import { posts } from '../data/blog';
 
@@ -17,47 +17,45 @@ const Block = ({ type, content }) => {
 
 const BlogPost = () => {
     const { slug } = useParams();
-    const navigate = useNavigate();
     const post = posts.find((p) => p.slug === slug);
 
     if (!post) return <NotFound />;
 
     return (
-        <article className="page blog-post">
-            <div className="blog-post-container">
-                <nav className="blog-breadcrumb" aria-label="Breadcrumb">
-                    <Link to="/">Home</Link> / <Link to="/blog">Blog</Link>
+        <article className="post-page">
+            <PageHeader title={post.title} lead={post.description}>
+                <nav className="post-crumb" aria-label="Breadcrumb">
+                    <Link to="/">Home</Link> / <Link to="/blog">Blog</Link> ·{' '}
+                    <time dateTime={post.date}>{formatDate(post.date)}</time>
                 </nav>
-                <h1>{post.title}</h1>
-                <p className="blog-date">
-                    Creative Link Technology · <time dateTime={post.date}>{formatDate(post.date)}</time>
-                </p>
+            </PageHeader>
 
-                {post.body.map(([type, content], i) => <Block key={i} type={type} content={content} />)}
+            <div className="section">
+                <div className="wrap post-body">
+                    <div className="prose">
+                        {post.body.map(([type, content], i) => <Block key={i} type={type} content={content} />)}
+                        {post.faqs && (
+                            <>
+                                <h2>Frequently asked questions</h2>
+                                {post.faqs.map(([q, a]) => (
+                                    <React.Fragment key={q}>
+                                        <h3>{q}</h3>
+                                        <p>{a}</p>
+                                    </React.Fragment>
+                                ))}
+                            </>
+                        )}
+                        <p>See our <Link to="/services">services</Link> and <Link to="/portfolio">recent work</Link>.</p>
+                        <Button to="/contact" variant="ink" style={{ textDecoration: 'none', marginTop: 16 }}>Discuss your project</Button>
+                    </div>
 
-                {post.faqs && (
-                    <>
-                        <h2>Frequently asked questions</h2>
-                        {post.faqs.map(([q, a]) => (
-                            <React.Fragment key={q}>
-                                <h3>{q}</h3>
-                                <p>{a}</p>
-                            </React.Fragment>
+                    <aside className="post-aside">
+                        <h2>Related guides</h2>
+                        {posts.filter((p) => p.slug !== slug).map((p) => (
+                            <Link key={p.slug} to={`/blog/${p.slug}`}>{p.title}</Link>
                         ))}
-                    </>
-                )}
-
-                <h2>Related guides</h2>
-                <ul>
-                    {posts.filter((p) => p.slug !== slug).map((p) => (
-                        <li key={p.slug}><Link to={`/blog/${p.slug}`}>{p.title}</Link></li>
-                    ))}
-                </ul>
-                <p>
-                    See our <Link to="/services">services</Link> and <Link to="/portfolio">recent work</Link>.
-                </p>
-
-                <Button onClick={() => navigate('/contact')}>Discuss your project</Button>
+                    </aside>
+                </div>
             </div>
         </article>
     );

@@ -1,75 +1,34 @@
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import './Contact.css';
-import { Phone, Mail, MapPin, Facebook } from 'lucide-react';
+import PageHeader from '../components/ui/PageHeader';
+import { company } from '../data/company';
 
-const Contact = () => {
-    return (
-        <section className="contact-page">
-            <div className="contact-container">
-                <div className="contact-header">
-                    <h1 className="contact-title">Get in Touch</h1>
-                    <p className="contact-subtitle">Talk to our IT team in Kathmandu about your software, website or mobile app.</p>
-                </div>
+const channels = [
+    { label: 'Call us', value: company.phone, href: company.tel },
+    { label: 'Email', value: company.email, href: `mailto:${company.email}` },
+    { label: 'Visit the office', value: company.address, href: company.map, external: true },
+    { label: 'Facebook', value: '@creativelinkpvtltd', href: company.facebook, external: true },
+];
 
-                <div className="contact-wrapper">
-                    <div className="contact-info-grid">
-                        {/* Phone */}
-                        <div className="contact-card">
-                            <div className="card-icon-box">
-                                <Phone size={28} strokeWidth={1.5} />
-                            </div>
-                            <div className="card-content">
-                                <h3>Phone</h3>
-                                <div className="card-details">
-                                    <p><a href="tel:+9779861202517">+977 9861202517</a></p>
-                                </div>
-                            </div>
-                        </div>
+const Contact = () => (
+    <>
+        <PageHeader title="Get in touch" lead="Talk to our IT team in Kathmandu about your software, website or mobile app." />
 
-                        {/* Email */}
-                        <div className="contact-card">
-                            <div className="card-icon-box">
-                                <Mail size={28} strokeWidth={1.5} />
-                            </div>
-                            <div className="card-content">
-                                <h3>Email</h3>
-                                <div className="card-details">
-                                    <p><a href="mailto:manish@creativelinktechnology.com">manish@creativelinktechnology.com</a></p>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Address */}
-                        <div className="contact-card">
-                            <div className="card-icon-box">
-                                <MapPin size={28} strokeWidth={1.5} />
-                            </div>
-                            <div className="card-content">
-                                <h3>Address</h3>
-                                <div className="card-details">
-                                    <p>Yeti Plaza, Bagbazar</p>
-                                    <p>Kathmandu, Nepal</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Social */}
-                        <a href="https://www.facebook.com/creativelinkpvtltd" target="_blank" rel="noopener noreferrer" className="contact-card social-link">
-                            <div className="card-icon-box">
-                                <Facebook size={28} strokeWidth={1.5} />
-                            </div>
-                            <div className="card-content">
-                                <h3>Facebook</h3>
-                                <div className="card-details">
-                                    <p>@creativelinkpvtltd</p>
-                                </div>
-                            </div>
+        <section className="section">
+            <ul className="wrap channels">
+                {channels.map((c) => (
+                    <li key={c.label}>
+                        <a href={c.href} {...(c.external && { target: '_blank', rel: 'noopener noreferrer' })}>
+                            <span>{c.label}</span>
+                            <strong>{c.value}</strong>
+                            <ArrowUpRight size={28} aria-hidden="true" />
                         </a>
-                    </div>
-                </div>
-            </div>
+                    </li>
+                ))}
+            </ul>
         </section>
-    );
-};
+    </>
+);
 
 export default Contact;

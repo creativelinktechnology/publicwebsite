@@ -1,18 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import './Page.css';
-import './Blog.css';
+import PageHeader from '../components/ui/PageHeader';
+import Button from '../components/ui/Button';
 
 const NotFound = () => (
-    <section className="page blog-post">
-        <div className="blog-post-container">
-            <h1>Page not found</h1>
-            <p>
-                The page you are looking for does not exist. Go to the <Link to="/">home page</Link> or
-                read our <Link to="/blog">blog</Link>.
-            </p>
-        </div>
-    </section>
+    <PageHeader title="Page not found" lead="The page you are looking for does not exist.">
+        <Button to="/">Go to the home page</Button>
+    </PageHeader>
 );
 
 export default NotFound;

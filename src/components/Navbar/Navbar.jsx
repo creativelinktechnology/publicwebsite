@@ -1,55 +1,49 @@
 import React, { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Link, NavLink } from 'react-router-dom';
+import { Menu, X, MessageCircle } from 'lucide-react';
 import './Navbar.css';
-import Button from '../Button/Button';
+import { company } from '../../data/company';
 
 const links = [
     { to: '/services', label: 'Services' },
-    { to: '/portfolio', label: 'Portfolio' },
+    { to: '/portfolio', label: 'Work' },
+    { to: '/about', label: 'About' },
     { to: '/blog', label: 'Blog' },
-    { to: '/about', label: 'About Us' },
+    { to: '/contact', label: 'Contact' },
 ];
 
 const Navbar = () => {
-    const navigate = useNavigate();
     const [open, setOpen] = useState(false);
+    const close = () => setOpen(false);
 
     return (
-        <div className="navbar-container">
-            <nav className="navbar">
-                <Link to="/" className="logo-container">
-                    <img src="/logo.png" alt="Creative Link Technology" className="nav-logo" />
+        <header className="site-header">
+            <div className="wrap site-header-row">
+                <Link to="/" className="site-logo" onClick={close}>
+                    <img src="/logo.png" alt="Creative Link Technology" width="220" height="36" />
                 </Link>
 
-                <div className="nav-links">
+                <nav className={`site-nav${open ? ' is-open' : ''}`} aria-label="Main">
                     {links.map((l) => (
-                        <NavLink key={l.to} to={l.to}>{l.label}</NavLink>
+                        <NavLink key={l.to} to={l.to} onClick={close}>{l.label}</NavLink>
                     ))}
-                </div>
+                </nav>
 
-                <div className="cta-container">
-                    <Button icon={false} className="nav-btn" onClick={() => { setOpen(false); navigate('/contact'); }}>Contact Us</Button>
-                    <button
-                        className="nav-toggle"
-                        aria-label={open ? 'Close menu' : 'Open menu'}
-                        aria-expanded={open}
-                        onClick={() => setOpen((o) => !o)}
-                    >
-                        {open ? <X size={20} /> : <Menu size={20} />}
-                    </button>
-                </div>
-            </nav>
+                <a href={company.whatsapp} target="_blank" rel="noopener noreferrer" className="site-demo">
+                    <MessageCircle size={16} aria-hidden="true" />
+                    Book a demo
+                </a>
 
-            {open && (
-                <div className="nav-mobile-menu">
-                    {links.map((l) => (
-                        <NavLink key={l.to} to={l.to} onClick={() => setOpen(false)}>{l.label}</NavLink>
-                    ))}
-                    <NavLink to="/contact" className="nav-mobile-cta" onClick={() => setOpen(false)}>Contact Us</NavLink>
-                </div>
-            )}
-        </div>
+                <button
+                    className="site-toggle"
+                    aria-label={open ? 'Close menu' : 'Open menu'}
+                    aria-expanded={open}
+                    onClick={() => setOpen((o) => !o)}
+                >
+                    {open ? <X size={24} /> : <Menu size={24} />}
+                </button>
+            </div>
+        </header>
     );
 };
 

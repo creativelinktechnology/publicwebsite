@@ -1,59 +1,137 @@
+/* Creative Link v2. Colours are sampled from the logo; ink and mist are shades of its green. */
 :root {
-    /* Brand Palette */
-    --primary-green: #00612A;
-    --deep-blue: #145797;
-    --accent-red: #E30A16;
-    --sky-blue: #0082D7;
-    --highlight-yellow: #FEF300;
+    --sky: #00adef;
+    --green: #009a4e;
+    --sun: #fdb812;
+    --red: #ed1c24;
+    --white: #ffffff;
 
-    --soft-cyan: #00A5F8;
-    --muted-purple: #6C5A8B;
-    --light-green: #A9C84B;
+    --ink: #05241a;
+    --ink-soft: #0d3527;
+    --mist: #f1f7f4;
+    --muted: #4c655b;
+    --muted-on-ink: #a9c4b8;
+    --line: rgba(5, 36, 26, 0.14);
+    --line-on-ink: rgba(255, 255, 255, 0.14);
 
-    --bg-light: #F7F9FC;
-    --text-dark: #0A0A0A;
-    --border-light: #E5E7EB;
+    --font-display: 'Bricolage Grotesque', 'Avenir Next', sans-serif;
+    --font-body: 'Instrument Sans', 'Helvetica Neue', sans-serif;
 
-    /* Semantic Mapping */
-    --color-bg: var(--bg-light);
-    --color-text: var(--text-dark);
-
-    --color-primary: var(--deep-blue);
-    --color-secondary: var(--primary-green);
-
-    --color-accent: var(--highlight-yellow);
-    --color-accent-hover: #D9D000;
-    /* Darker shade for hover */
-
-    --color-nav-bg: var(--deep-blue);
-    --color-nav-text: #FFFFFF;
-
-    --font-main: 'Satoshi', sans-serif;
-    --spacing-container: 1200px;
+    --wrap: 1240px;
+    --gutter: clamp(20px, 4vw, 40px);
+    --section: clamp(72px, 10vw, 136px);
+    --radius: 6px;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    font-family: var(--font-main);
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    line-height: 1.5;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--white);
     -webkit-font-smoothing: antialiased;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
 }
 
-button {
-    border: none;
-    background: none;
-    cursor: pointer;
-    font-family: inherit;
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.15; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+ul { list-style: none; }
+::selection { background: var(--sun); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+.wrap {
+    width: 100%;
+    max-width: calc(var(--wrap) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+.section { padding: var(--section) 0; }
+.section-mist { background: var(--mist); }
+.section-ink { background: var(--ink); color: var(--white); }
+
+/* The red dot from the "i" in the logo closes key headlines */
+.dot {
+    display: inline-block;
+    width: 0.19em;
+    height: 0.19em;
+    margin-left: 0.07em;
+    border-radius: 50%;
+    background: var(--red);
+}
+
+.head {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 24px 64px;
+    align-items: end;
+    margin-bottom: clamp(40px, 6vw, 72px);
+}
+.head p { color: var(--muted); max-width: 46ch; }
+.section-ink .head p { color: var(--muted-on-ink); }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 54px;
+    padding: 0 26px;
+    border-radius: var(--radius);
+    border: 1.5px solid transparent;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn svg { transition: transform 0.2s; }
+.btn:hover svg { transform: translate(3px, -3px); }
+.btn-sun { background: var(--sun); color: var(--ink); }
+.btn-sun:hover { background: var(--white); }
+.btn-line { border-color: var(--line-on-ink); color: var(--white); }
+.btn-line:hover { border-color: var(--white); }
+.btn-ink { background: var(--ink); color: var(--white); }
+.btn-ink:hover { background: var(--green); }
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    border-bottom: 2px solid var(--sun);
+    padding-bottom: 2px;
+}
+.text-link:hover { border-color: var(--red); }
+
+/* Field stripes, taken from the lower half of the logo */
+.stripes {
+    height: 64px;
+    background: linear-gradient(
+        to bottom,
+        transparent 0 8px, var(--green) 8px 10px,
+        transparent 10px 18px, var(--green) 18px 22px,
+        transparent 22px 30px, var(--green) 30px 37px,
+        transparent 37px 45px, var(--green) 45px 64px
+    );
+}
+
+@media (max-width: 860px) {
+    .head { grid-template-columns: 1fr; }
+    .stripes { zoom: 0.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
 }
