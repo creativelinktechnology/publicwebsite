@@ -83,9 +83,9 @@ class BallpitCore {
     }
     #g() {
         if (!(this.#e.size instanceof Object)) {
-            window.addEventListener('resize', this.#f.bind(this));
+            window.addEventListener('resize', this.#f);
             if (this.#e.size === 'parent' && this.canvas.parentNode) {
-                this.#r = new ResizeObserver(this.#f.bind(this));
+                this.#r = new ResizeObserver(this.#f);
                 this.#r.observe(this.canvas.parentNode);
             }
         }
@@ -95,27 +95,29 @@ class BallpitCore {
             threshold: 0
         });
         this.#o.observe(this.canvas);
-        document.addEventListener('visibilitychange', this.#v.bind(this));
+        document.addEventListener('visibilitychange', this.#v);
     }
     #y() {
-        window.removeEventListener('resize', this.#f.bind(this));
+        window.removeEventListener('resize', this.#f);
+        clearTimeout(this.#a);
         this.#r?.disconnect();
         this.#o?.disconnect();
-        document.removeEventListener('visibilitychange', this.#v.bind(this));
+        document.removeEventListener('visibilitychange', this.#v);
     }
     #u(e) {
         this.#s = e[0].isIntersecting;
         this.#s ? this.#w() : this.#z();
     }
-    #v() {
+    // Arrow functions keep one reference, so removeEventListener can match it.
+    #v = () => {
         if (this.#s) {
             document.hidden ? this.#z() : this.#w();
         }
-    }
-    #f() {
+    };
+    #f = () => {
         if (this.#a) clearTimeout(this.#a);
         this.#a = setTimeout(this.resize.bind(this), 100);
-    }
+    };
     resize() {
         let e, t;
         if (this.#e.size instanceof Object) {
@@ -676,6 +678,7 @@ function createBallpit(e, t = {}) {
     const h = S({
         domElement: e,
         onMove() {
+            if (s.config.followCursor === false) return;
             n.setFromCamera(h.nPosition, i.camera);
             i.camera.getWorldDirection(o.normal);
             n.ray.intersectPlane(o, r);

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import './Page.css';
 import './AboutPage.css';
 import Button from '../components/Button/Button';
-import teamImage from '../assets/team.png';
+import teamImage from '../assets/team.jpg';
 import { websites, software } from '../data/projects';
 
 const industries = [
@@ -46,7 +46,7 @@ const AboutPage = () => {
                         </h1>
                     </div>
                     <p className="page-lead">
-                        Creative Link is a technology company based in Bagbazar, Kathmandu. We design
+                        Creative Link Technology is an IT company based in Bagbazar, Kathmandu. We design
                         and build custom software, websites and mobile apps, offer drone services, and
                         handle the marketing and design that goes with them.
                     </p>

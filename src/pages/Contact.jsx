@@ -8,7 +8,7 @@ const Contact = () => {
             <div className="contact-container">
                 <div className="contact-header">
                     <h1 className="contact-title">Get in Touch</h1>
-                    <p className="contact-subtitle">We're here to help and answer any question you might have.</p>
+                    <p className="contact-subtitle">Talk to our IT team in Kathmandu about your software, website or mobile app.</p>
                 </div>
 
                 <div className="contact-wrapper">

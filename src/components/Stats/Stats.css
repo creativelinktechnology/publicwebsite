@@ -62,7 +62,6 @@
     border: 1px solid var(--border-light);
     background-color: #fff;
     color: var(--color-text);
-    cursor: default;
     white-space: nowrap;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
@@ -76,6 +75,12 @@
 .service-tag:hover {
     z-index: 20;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Only used by the mobile list */
+.tag-icon,
+.tag-arrow {
+    display: none;
 }
 
 /* Specific Positions */
@@ -383,5 +388,67 @@
 
     .services-card {
         grid-column: span 1;
+    }
+}
+
+/* Phones: the scattered tags become a tidy list */
+@media (max-width: 768px) {
+    .stats-section {
+        padding: 48px 16px;
+    }
+
+    .services-card {
+        min-height: 0;
+        padding: 28px 16px 16px;
+    }
+
+    .services-card .services-title {
+        margin: 0 8px 20px;
+    }
+
+    .tags-container {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .tags-container .service-tag,
+    .tags-container .service-tag:hover {
+        position: static;
+        transform: none;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px 12px 12px;
+        border: 1px solid var(--border-light);
+        border-radius: 18px;
+        background-color: var(--bg-light);
+        color: var(--color-text);
+        box-shadow: none;
+        white-space: normal;
+    }
+
+    .tag-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background-color: var(--deep-blue);
+        color: #fff;
+    }
+
+    .tag-arrow {
+        display: block;
+        margin-left: auto;
+        flex-shrink: 0;
+        opacity: 0.45;
+    }
+
+    .star-icon {
+        display: none;
     }
 }

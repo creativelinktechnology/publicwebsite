@@ -1,6 +1,6 @@
 import React from 'react';
 import './About.css';
-import teamImage from '../../assets/team.png';
+import teamImage from '../../assets/team.jpg';
 
 const About = () => {
     return (
@@ -9,13 +9,13 @@ const About = () => {
                 <div className="about-header">
                     <h2 className="about-title">Get to know us a little more</h2>
                     <div className="about-description">
-                        <p>Our approach combines strategic thinking with innovative tactics to drive tangible results and achieve our clients' goals.</p>
-                        <p>We are dedicated to delivering exceptional value and helping businesses thrive in the ever-evolving marketplace.</p>
+                        <p>Creative Link Technology is a software development company in Kathmandu, building custom software, websites and mobile apps.</p>
+                        <p>We are dedicated to delivering real value and helping businesses in Nepal and abroad work better.</p>
                     </div>
                 </div>
                 <div className="about-content">
                     <div className="about-image-wrapper">
-                        <img src={teamImage} alt="Marketing team collaborating" className="about-image" />
+                        <img src={teamImage} alt="Software team collaborating at an IT company in Nepal" className="about-image" />
                     </div>
                     <div className="about-card">
                         <h3 className="card-title">#1 Team!</h3>

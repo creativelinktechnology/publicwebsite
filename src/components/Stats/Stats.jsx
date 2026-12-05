@@ -1,6 +1,7 @@
 import React from 'react';
 import './Stats.css';
-import { Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Sparkles, Code, Globe, Smartphone, Drone, Megaphone, PenTool, ChevronRight } from 'lucide-react';
 
 import Marquee from '../Marquee/Marquee';
 import testimonials from '../../data/testimonials';
@@ -10,6 +11,15 @@ import testimonials from '../../data/testimonials';
 const filled = testimonials.filter((t) => t.quote.trim());
 const showDrafts = import.meta.env.DEV && filled.length < testimonials.length;
 const items = showDrafts ? testimonials : filled;
+
+const services = [
+    { name: 'Software Development', icon: Code, className: 'dark tag-web-design' },
+    { name: 'Web Development', icon: Globe, className: 'tag-social-media' },
+    { name: 'App Development', icon: Smartphone, className: 'dark tag-marketing' },
+    { name: 'Drone Technology', icon: Drone, className: 'tag-paid-ads' },
+    { name: 'Digital Marketing', icon: Megaphone, className: 'tag-branding' },
+    { name: 'Graphic Design', icon: PenTool, className: 'dark tag-content-creation' },
+];
 
 const initials = (text) =>
     text
@@ -54,15 +64,16 @@ const Stats = () => {
                 <div className="stat-card services-card">
                     <h3 className="services-title">Services</h3>
                     <div className="tags-container">
-                        <span className="service-tag dark tag-web-design">Software Development</span>
-                        <span className="service-tag tag-social-media">Web Development</span>
-                        <span className="service-tag dark tag-marketing">App Development</span>
+                        {services.map(({ name, icon, className }) => (
+                            <Link key={name} to="/services" className={`service-tag ${className}`}>
+                                <span className="tag-icon">{React.createElement(icon, { size: 20 })}</span>
+                                {name}
+                                <ChevronRight size={18} className="tag-arrow" />
+                            </Link>
+                        ))}
                         <span className="star-icon">
                             <Sparkles size={20} fill="currentColor" />
                         </span>
-                        <span className="service-tag tag-paid-ads">Drone Technology</span>
-                        <span className="service-tag tag-branding">Digital Marketing</span>
-                        <span className="service-tag dark tag-content-creation">Graphic Design</span>
                     </div>
                 </div>
 

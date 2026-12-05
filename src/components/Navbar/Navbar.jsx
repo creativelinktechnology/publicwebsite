@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import './Navbar.css';
 import Button from '../Button/Button';
@@ -7,6 +7,7 @@ import Button from '../Button/Button';
 const links = [
     { to: '/services', label: 'Services' },
     { to: '/portfolio', label: 'Portfolio' },
+    { to: '/blog', label: 'Blog' },
     { to: '/about', label: 'About Us' },
 ];
 
@@ -17,9 +18,9 @@ const Navbar = () => {
     return (
         <div className="navbar-container">
             <nav className="navbar">
-                <div className="logo-container" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-                    <img src="/logo.png" alt="Creative Link" className="nav-logo" />
-                </div>
+                <Link to="/" className="logo-container">
+                    <img src="/logo.png" alt="Creative Link Technology" className="nav-logo" />
+                </Link>
 
                 <div className="nav-links">
                     {links.map((l) => (
@@ -45,6 +46,7 @@ const Navbar = () => {
                     {links.map((l) => (
                         <NavLink key={l.to} to={l.to} onClick={() => setOpen(false)}>{l.label}</NavLink>
                     ))}
+                    <NavLink to="/contact" className="nav-mobile-cta" onClick={() => setOpen(false)}>Contact Us</NavLink>
                 </div>
             )}
         </div>

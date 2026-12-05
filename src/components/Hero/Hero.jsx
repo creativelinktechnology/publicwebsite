@@ -1,32 +1,32 @@
-import React, { useState, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useSyncExternalStore } from 'react';
 import './Hero.css';
 import Button from '../Button/Button';
 import { ArrowUpRight } from 'lucide-react';
-import Ballpit from '../Ballpit/Ballpit';
+
+// The 3D animation is heavy, so it loads separately and only in the browser.
+const Ballpit = lazy(() => import('../Ballpit/Ballpit'));
+const noSubscribe = () => () => {};
 
 const Hero = () => {
-    const [isMobile, setIsMobile] = useState(false);
-
-    useEffect(() => {
-        const checkMobile = () => {
-            setIsMobile(window.innerWidth <= 768);
-        };
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
-        return () => window.removeEventListener('resize', checkMobile);
-    }, []);
+    // Read the width before the first render: Ballpit only reads its settings on mount.
+    const [isMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 768);
+    const inBrowser = useSyncExternalStore(noSubscribe, () => true, () => false);
 
     return (
         <section className="hero">
             <div className="hero-background">
-                <Ballpit
-                    count={isMobile ? 30 : 100} // Significantly reduce balls on mobile
-                    gravity={0.5}
-                    friction={0.995}
-                    wallBounce={0.9}
-                    followCursor={!isMobile} // Disable cursor follow on mobile
-                    colors={[0x00612A, 0x145797, 0xE30A16, 0x0082D7, 0xFEF300, 0xffffff]}
-                />
+                {inBrowser && (
+                    <Suspense fallback={null}>
+                        <Ballpit
+                            count={isMobile ? 30 : 100} // Significantly reduce balls on mobile
+                            gravity={0.5}
+                            friction={0.995}
+                            wallBounce={0.9}
+                            followCursor={!isMobile} // Disable cursor follow on mobile
+                            colors={[0x00612A, 0x145797, 0xE30A16, 0x0082D7, 0xFEF300, 0xffffff]}
+                        />
+                    </Suspense>
+                )}
             </div>
             <div className="hero-content">
                 <h1 className="hero-title">

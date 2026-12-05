@@ -67,11 +67,11 @@ const Services = () => {
                     <div>
                         <span className="section-tag">Services</span>
                         <h1 className="page-title">
-                            Software, web, apps and <span>drones</span> from one team
+                            Software, web, apps and <span>drones</span> in Nepal
                         </h1>
                     </div>
                     <p className="page-lead">
-                        We build the systems businesses run on and the websites and apps their
+                        We handle software, website and mobile app development in Nepal: the systems businesses run on and the websites and apps their
                         customers use, then help get the word out. Pick one service or bring us the
                         whole project.
                     </p>

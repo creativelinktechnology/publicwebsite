@@ -77,9 +77,13 @@
 
 /* Mobile Support */
 @media (max-width: 768px) {
+    /* Fill the first screen so the balls settle at its bottom edge.
+       svh excludes the phone browser's toolbars; vh is the fallback. */
     .hero {
-        padding: 100px 20px 40px;
-        min-height: auto;
+        /* Equal top and bottom padding keeps the content in the exact middle */
+        padding: 96px 20px;
+        min-height: 100vh;
+        min-height: 100svh;
         border-radius: 0 0 40px 40px;
     }
 
@@ -95,5 +99,9 @@
     .hero-subtitle {
         font-size: 1rem;
         margin-bottom: 32px;
+    }
+
+    .hero-subtitle br {
+        display: none;
     }
 }

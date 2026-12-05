@@ -4,14 +4,14 @@ import Marquee from "../Marquee/Marquee";
 
 const clients = [
     { src: "https://broadwayinfosys.com/uploads/logo/1705900306_15549.svg", alt: "Broadway Infosys" },
-    { src: "/clients/logo.png", alt: "Creative Link" },
-    { src: "/clients/NAASA_Logo.webp", alt: "NAASA" },
-    { src: "/clients/khumbu.png", alt: "Khumbu" },
-    { src: "/clients/logo-new.png", alt: "Client Logo" },
-    { src: "/clients/images.jpeg", alt: "Client" },
-    { src: "/clients/logo22.png", alt: "Logo 22" },
-    { src: "/clients/logo_png-2048x508.png", alt: "Wide Logo" },
-    { src: "/clients/305768216_510616794400924_7530177344022637758_n-1-1.png", alt: "Client FB" }
+    { src: "/clients/logo.png", alt: "Red Panda Network" },
+    { src: "/clients/NAASA_Logo.webp", alt: "NAASA Securities" },
+    { src: "/clients/khumbu.png", alt: "Khumbu Pasang Lhamu Rural Municipality" },
+    { src: "/clients/logo-new.png", alt: "Siddhartha Bank" },
+    { src: "/clients/images.jpeg", alt: "School crest with the motto Perseverance, Purity, Patience" },
+    { src: "/clients/logo22.png", alt: "Action For Nepal" },
+    { src: "/clients/logo_png-2048x508.png", alt: "Future Generation Nepal" },
+    { src: "/clients/305768216_510616794400924_7530177344022637758_n-1-1.png", alt: "Axiom Nepal Pvt. Ltd." }
 ];
 
 const ClientLogo = ({ src, alt }) => (

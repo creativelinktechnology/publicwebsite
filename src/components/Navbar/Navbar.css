@@ -76,6 +76,11 @@
 }
 
 @media (max-width: 768px) {
+    .navbar-container {
+        top: 12px;
+        padding: 0 16px;
+    }
+
     .nav-toggle {
         display: flex;
     }
@@ -83,7 +88,8 @@
     .nav-mobile-menu {
         display: flex;
         flex-direction: column;
-        width: min(90%, 600px);
+        width: 100%;
+        max-width: 600px;
         margin-top: 8px;
         padding: 8px;
         border-radius: 24px;
@@ -102,12 +108,38 @@
         background-color: rgba(255, 255, 255, 0.12);
     }
 
+    .nav-mobile-menu a.nav-mobile-cta {
+        margin-top: 8px;
+        text-align: center;
+        font-weight: 600;
+        color: var(--color-text);
+        background-color: var(--color-accent);
+        border-radius: 50px;
+    }
+
     .nav-links {
         display: none;
         /* Hide links on mobile for simplicity per design usually */
     }
 
     .navbar {
+        width: 100%;
+        max-width: 600px;
         gap: 16px;
+        padding: 10px 10px 10px 20px;
+    }
+
+    .nav-logo {
+        height: 30px;
+    }
+
+    /* Contact Us moves into the menu so the bar has room to breathe */
+    .nav-btn.btn-primary {
+        display: none;
+    }
+
+    .nav-toggle {
+        width: 40px;
+        height: 40px;
     }
 }

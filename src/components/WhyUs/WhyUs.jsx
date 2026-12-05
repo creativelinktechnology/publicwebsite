@@ -7,7 +7,7 @@ const WhyUs = () => {
         <section className="why-us-section" id="why-us">
             <div className="why-us-container">
                 <div className="why-us-header">
-                    <h2>Why our clients choose us as partners</h2>
+                    <h2>Why businesses choose us as their IT partner in Nepal</h2>
                 </div>
 
                 <div className="features-grid">
@@ -20,7 +20,7 @@ const WhyUs = () => {
                         <div>
                             <h3 className="feature-title">Expertise and Specialization</h3>
                             <p className="feature-description">
-                                Access to a team with expertise in various marketing disciplines, ensuring your campaigns are well-rounded and effective.
+                                One team for custom software, websites, mobile apps, design and marketing, so every part of your project fits together.
                             </p>
                         </div>
                     </div>
@@ -34,7 +34,7 @@ const WhyUs = () => {
                         <div>
                             <h3 className="feature-title">Fresh Perspectives</h3>
                             <p className="feature-description">
-                                We bring an outsider's perspective to your brand. This fresh perspective can help you stay ahead of competitors and adapt to changing market trends.
+                                We look at how your work is done today and suggest simpler ways to do it with software.
                             </p>
                         </div>
                     </div>
@@ -48,7 +48,7 @@ const WhyUs = () => {
                         <div>
                             <h3 className="feature-title">Scalability and Flexibility</h3>
                             <p className="feature-description">
-                                Whether you're a small startup or a large corporation, we can help you scale your services to meet your needs.
+                                Whether you're a small startup or a large corporation, we build systems that grow with your needs.
                             </p>
                         </div>
                     </div>
@@ -62,7 +62,7 @@ const WhyUs = () => {
                         <div>
                             <h3 className="feature-title">Resource Optimization</h3>
                             <p className="feature-description">
-                                Instead of hiring and training an in-house team, you can tap into the agency's existing infrastructure, saving both time and money.
+                                Instead of hiring and training an in-house IT team, you can rely on ours, saving both time and money.
                             </p>
                         </div>
                     </div>

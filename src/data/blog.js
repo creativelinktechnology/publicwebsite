@@ -1,0 +1,118 @@
+// Blog posts. Each post is published at /blog/<slug>.
+// To add one, copy an entry and change it; the sitemap and page tags update at build.
+// Body blocks: ['h2', text], ['p', text], ['ul', [items]].
+
+export const posts = [
+    {
+        slug: 'software-development-in-nepal',
+        title: 'Software Development in Nepal: A Practical Guide for Businesses',
+        metaTitle: 'Software Development in Nepal: A Business Guide | Creative Link',
+        description:
+            'How software development in Nepal works: what to build, custom versus ready-made software, the project steps, cost factors and how to pick a partner.',
+        date: '2026-12-05',
+        excerpt: 'What to build, how a project runs, what affects cost and how to choose a development partner.',
+        body: [
+            ['p', 'Software development in Nepal now covers far more than company websites. Stockbrokers, NGOs, retailers, schools and consultancies run daily operations on software built for them. This guide explains what to expect if you are planning a project.'],
+            ['h2', 'What businesses in Nepal commonly build'],
+            ['ul', ['Accounting and finance systems, including inter-company accounts', 'CRM and lead management for sales and consultancy teams', 'Point of sale (POS) and inventory for retail stores', 'Trading and fintech platforms', 'Learning apps and learning management systems', 'NGO software that tracks funds and expenses project by project']],
+            ['h2', 'Custom software or ready-made software?'],
+            ['p', 'Ready-made software is a good choice when your process is standard and you can adapt to the tool. Custom software makes sense when staff keep spreadsheets beside the system, when branches cannot see each other’s numbers, or when local requirements such as the Nepali fiscal year, VAT billing or Bikram Sambat dates are handled badly.'],
+            ['h2', 'How a software project runs'],
+            ['ul', ['Understand: the developer learns how work is done today and what has to change', 'Plan: you receive a written scope, timeline and quote', 'Build: features are delivered in short stages that you can try', 'Launch: data is moved across and staff are trained', 'Support: fixes, updates and improvements continue after launch']],
+            ['h2', 'What affects the cost'],
+            ['p', 'Cost depends mainly on the number of user roles and workflows, whether you need web, Android and iOS, connections to other systems such as payment gateways, the amount of old data to migrate, security requirements and the level of support after launch. Ask for a quote based on a written scope, and be careful with a fixed price given before anyone has understood the work.'],
+            ['h2', 'Questions to settle before signing'],
+            ['ul', ['Who owns the source code and the data?', 'Where will the system be hosted, and who pays for hosting?', 'How are backups taken and tested?', 'What is covered by support, and how fast is the response?', 'Can you speak with an existing client or use a live example?']],
+            ['h2', 'Working with Creative Link Technology'],
+            ['p', 'Creative Link Technology is based in Bagbazar, Kathmandu. Our work includes the NAASA X trading platform and TradeFlow accounting system for Naasa Securities, point of sale for KK Mart, CRM and accounting for Future Generation Nepal and a learning platform for Mero School.'],
+        ],
+        faqs: [
+            ['How long does custom software take to build?', 'It depends on scope. A focused internal tool is much quicker than a multi-branch accounting system or a trading platform. A written plan with stages gives you a realistic timeline.'],
+            ['Do you support software after launch?', 'Yes. Creative Link Technology trains staff and stays available for fixes, updates and improvements.'],
+        ],
+    },
+    {
+        slug: 'best-it-company-in-nepal',
+        title: 'How to Choose the Best IT Company in Nepal for Your Project',
+        metaTitle: 'How to Choose the Best IT Company in Nepal | Creative Link',
+        description:
+            'A checklist for finding the best IT company in Nepal for your needs: proof of work, clear scope, ownership, security and support after launch.',
+        date: '2026-12-05',
+        excerpt: 'A checklist for comparing IT companies before you commit your budget.',
+        body: [
+            ['p', 'There is no single best IT company in Nepal for every job. The right one is the company that has solved problems like yours, explains the plan clearly and is still there after launch. Use this checklist to compare.'],
+            ['h2', 'Look for live work'],
+            ['p', 'Ask for websites, apps or systems that are in use today. Open them on your phone. A live product tells you more than a presentation.'],
+            ['h2', 'Check that they understand your business'],
+            ['p', 'A good team asks how your staff work before proposing features. If the first meeting is only about technology, the result may not fit.'],
+            ['h2', 'Get the scope in writing'],
+            ['ul', ['Features included and excluded', 'Timeline with stages you can review', 'Price and payment schedule', 'Ownership of code, design, domain and data']],
+            ['h2', 'Ask about security and support'],
+            ['p', 'Find out how access is controlled, how backups work and who you call when something stops working.'],
+            ['h2', 'About Creative Link Technology'],
+            ['p', 'We are an IT company in Kathmandu offering custom software, web and mobile app development, drone services, digital marketing and design. Our portfolio shows live websites and the software behind client operations, so you can judge the work yourself.'],
+        ],
+    },
+    {
+        slug: 'mobile-app-development-in-nepal',
+        title: 'Mobile App Development in Nepal: What to Know Before You Start',
+        metaTitle: 'Mobile App Development in Nepal: What to Know | Creative Link',
+        description:
+            'Planning mobile app development in Nepal? Compare native and cross-platform apps, plan a first version, publish to app stores and budget for support.',
+        date: '2026-12-05',
+        excerpt: 'Platforms, first-version planning, app store publishing and ongoing support.',
+        body: [
+            ['p', 'Most people in Nepal reach services through their phones, so an app can be the main way customers deal with you. A little planning avoids an expensive rebuild.'],
+            ['h2', 'Do you need an app?'],
+            ['p', 'An app helps when people return often, need notifications or use phone features such as the camera and location. For occasional visits, a fast mobile website is usually enough.'],
+            ['h2', 'Native or cross-platform'],
+            ['p', 'Cross-platform tools share one codebase between Android and iOS and suit many business apps. Native development can be better when performance or deep device features matter.'],
+            ['h2', 'Plan a focused first version'],
+            ['ul', ['Choose the few tasks users must complete', 'Design those screens first and test them with real users', 'Connect payments or other systems only where needed', 'Add features after you see how the app is used']],
+            ['h2', 'Publishing and support'],
+            ['p', 'Google Play and the Apple App Store each need a developer account, store listings and a privacy policy. Apps also need updates as phone operating systems change.'],
+            ['h2', 'Our app work'],
+            ['p', 'Creative Link Technology has worked on trading, learning, loyalty and meditation apps, including the Mero School learning app, the Swoham meditation app and app support for Mero Lagani.'],
+        ],
+    },
+    {
+        slug: 'custom-website-development-in-nepal',
+        title: 'Custom Website Development in Nepal: Template or Built for You?',
+        metaTitle: 'Custom Website Development in Nepal | Creative Link',
+        description:
+            'When a custom website in Nepal is worth it, what it should include, how to keep it fast and easy to find on Google, and what you should own.',
+        date: '2026-12-05',
+        excerpt: 'When a custom website is worth it and what a good one includes.',
+        body: [
+            ['p', 'A website is often the first thing a customer checks. A template can get you online, while a custom website is shaped around what your visitors need to do.'],
+            ['h2', 'When custom is worth it'],
+            ['ul', ['You need booking, enquiry or account opening flows', 'Your content has its own structure, such as treks, services or news', 'You want a design that matches your brand', 'The site must connect to other systems']],
+            ['h2', 'What a good website includes'],
+            ['ul', ['Fast loading on mobile data', 'Clear contact details and calls to action', 'Content you can update yourself', 'Page titles, descriptions and a sitemap for search engines', 'HTTPS, backups and analytics']],
+            ['h2', 'Own your domain and content'],
+            ['p', 'Make sure the domain is registered in your organisation’s name and that you have access to hosting and the site’s content.'],
+            ['h2', 'Websites we have built'],
+            ['p', 'Our clients include stockbrokers, law firms, travel and trekking companies, manufacturers, online stores and media houses in Nepal and Australia.'],
+        ],
+    },
+    {
+        slug: 'ai-powered-software-in-nepal',
+        title: 'AI-Powered Software in Nepal: Where It Helps Your Business',
+        metaTitle: 'AI-Powered Software in Nepal for Businesses | Creative Link',
+        description:
+            'Where AI-powered software can help businesses in Nepal, from document handling to customer questions, and how to start safely with a small pilot.',
+        date: '2026-12-05',
+        excerpt: 'Realistic uses of AI in business software and how to start with a small pilot.',
+        body: [
+            ['p', 'AI is most useful when it removes a specific, repeated task from your team’s day. It works best added to a well-organised system with reliable data.'],
+            ['h2', 'Practical uses'],
+            ['ul', ['Answering common customer questions in English or Nepali, with handover to staff', 'Reading invoices, forms and documents to reduce typing', 'Searching internal policies and records in plain language', 'Sorting and prioritising sales leads', 'Drafting reports for a person to review']],
+            ['h2', 'Limits to plan for'],
+            ['p', 'AI can be wrong. Keep a person in charge of decisions involving money, legal matters or personal data, and test accuracy with your own examples, especially for Nepali language content.'],
+            ['h2', 'Start small'],
+            ['ul', ['Pick one task and measure how long it takes now', 'Check which data may be shared with an AI service', 'Run a short pilot with a few users', 'Expand only if the results are clearly better']],
+            ['h2', 'Talk to us'],
+            ['p', 'If you are considering AI features in a new or existing system, Creative Link Technology can help you decide where they would be useful and where ordinary software is the better answer.'],
+        ],
+    },
+];
