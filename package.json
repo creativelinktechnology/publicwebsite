@@ -7,10 +7,12 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
+    "publish-private": "node scripts/publish-private.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "lucide-react": "^0.562.0",
+    "mongodb": "^7.10.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.11.0"

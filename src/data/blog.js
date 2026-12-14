@@ -24,7 +24,7 @@ export const posts = [
             ['h2', 'Questions to settle before signing'],
             ['ul', ['Who owns the source code and the data?', 'Where will the system be hosted, and who pays for hosting?', 'How are backups taken and tested?', 'What is covered by support, and how fast is the response?', 'Can you speak with an existing client or use a live example?']],
             ['h2', 'Working with Creative Link Technology'],
-            ['p', 'Creative Link Technology is based in Bagbazar, Kathmandu. Our work includes the NAASA X trading platform and TradeFlow accounting system for Naasa Securities, point of sale for KK Mart, CRM and accounting for Future Generation Nepal and a learning platform for Mero School.'],
+            ['p', 'Creative Link Technology is based in Bagbazar, Kathmandu. Our work includes trading and accounting systems for a stockbroker, point of sale for KK Mart, CRM and accounting for Future Generation Nepal and a learning platform for online education.'],
         ],
         faqs: [
             ['How long does custom software take to build?', 'It depends on scope. A focused internal tool is much quicker than a multi-branch accounting system or a trading platform. A written plan with stages gives you a realistic timeline.'],
@@ -72,7 +72,7 @@ export const posts = [
             ['h2', 'Publishing and support'],
             ['p', 'Google Play and the Apple App Store each need a developer account, store listings and a privacy policy. Apps also need updates as phone operating systems change.'],
             ['h2', 'Our app work'],
-            ['p', 'Creative Link Technology has worked on trading, learning, loyalty and meditation apps, including the Mero School learning app, the Swoham meditation app and app support for Mero Lagani.'],
+            ['p', 'Creative Link Technology has worked on trading, learning, loyalty and meditation apps, including a learning app, the Swoham meditation app and support for a share market app.'],
         ],
     },
     {

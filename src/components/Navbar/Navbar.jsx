@@ -20,7 +20,7 @@ const Navbar = () => {
         <header className="site-header">
             <div className="wrap site-header-row">
                 <Link to="/" className="site-logo" onClick={close}>
-                    <img src="/logo.png" alt="Creative Link Technology" width="220" height="36" />
+                    <img src="/logo-dark.png" alt="Creative Link Technology" width="220" height="36" />
                 </Link>
 
                 <nav className={`site-nav${open ? ' is-open' : ''}`} aria-label="Main">

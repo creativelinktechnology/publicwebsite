@@ -13,30 +13,46 @@ const Timeline = () => {
         const list = listRef.current;
         if (!list || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+        const nodes = [...list.querySelectorAll('.timeline-node')];
         let frame = 0;
+        let last = -1;
         const update = () => {
             frame = 0;
-            const reach = window.innerHeight * 0.65;
+            // Read the whole layout first, then write, so the browser lays out once per frame.
+            const reach = window.innerHeight * 0.85;
             const box = list.getBoundingClientRect();
-            const filled = Math.min(Math.max(reach - box.top, 0), box.height);
-            list.style.setProperty('--unfilled', `${box.height - filled}px`);
-            list.querySelectorAll('.timeline-node').forEach((node) => {
-                const reached = node.getBoundingClientRect().top <= reach;
-                node.parentElement.classList.toggle('is-reached', reached);
-            });
+            const unfilled = Math.round(box.height - Math.min(Math.max(reach - box.top, 0), box.height));
+            const reached = nodes.map((node) => node.getBoundingClientRect().top <= reach);
+
+            if (unfilled === last) return;
+            last = unfilled;
+            list.style.setProperty('--unfilled', `${unfilled}px`);
+            nodes.forEach((node, i) => node.parentElement.classList.toggle('is-reached', reached[i]));
         };
         const schedule = () => {
             if (!frame) frame = requestAnimationFrame(update);
         };
+        const stop = () => {
+            window.removeEventListener('scroll', schedule);
+            window.removeEventListener('resize', schedule);
+        };
+        // Only follow the scroll while the timeline is near the screen.
+        const watcher = new IntersectionObserver(([entry]) => {
+            stop();
+            schedule();
+            if (entry.isIntersecting) {
+                window.addEventListener('scroll', schedule, { passive: true });
+                window.addEventListener('resize', schedule);
+            }
+        }, { rootMargin: '200px 0px' });
 
         list.classList.add('is-live');
         update();
-        window.addEventListener('scroll', schedule, { passive: true });
-        window.addEventListener('resize', schedule);
+        watcher.observe(list);
         return () => {
             cancelAnimationFrame(frame);
-            window.removeEventListener('scroll', schedule);
-            window.removeEventListener('resize', schedule);
+            watcher.disconnect();
+            stop();
         };
     }, []);
 

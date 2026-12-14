@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Confidential projects in readable form. Never commit; it is uploaded to the database instead.
+private/

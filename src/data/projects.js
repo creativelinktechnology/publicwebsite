@@ -1,24 +1,27 @@
 // Portfolio content.
 //
 // To add a screenshot: put the image in /public/images/portfolio/ and set `image`
-// to its path, e.g. image: "/images/portfolio/naasa-x.png".
+// to its path, e.g. image: "/images/portfolio/my-project.png".
 // Until an image is set, the card shows an empty screenshot frame.
 
 export const websites = [
     {
-        name: "Naasa Securities",
-        category: "Stockbroker · Corporate website",
-        url: "https://www.naasasecurities.com.np/",
-        summary:
-            "Website for one of Nepal's licensed stockbrokers (Broker No. 58), covering account opening, services, branches and investor resources.",
-        image: "/images/portfolio/naasa-securities.webp",
-        featured: true,
+        name: "Fatafat Sewa",
+        category: "E-commerce · Electronics",
+        url: "https://fatafatsewa.com/",
+        image: "/images/portfolio/fatafat-sewa.webp",
     },
     {
-        name: "Sagar Distilleries",
-        category: "Manufacturing",
-        url: "https://www.sagardistilleries.com/",
-        image: "/images/portfolio/sagar-distilleries.webp",
+        name: "Bindabasini Logistics",
+        category: "Logistics & Supply Chain",
+        url: "https://www.bindabasinilogistics.com.np/",
+        image: "/images/portfolio/bindabasini-logistics.webp",
+    },
+    {
+        name: "Soosung Forklift",
+        category: "Material Handling · UAE",
+        url: "https://soosungforklift.ae/",
+        image: "/images/portfolio/soosung-forklift.webp",
     },
     {
         name: "Blissful Himalayas",
@@ -69,6 +72,12 @@ export const websites = [
         image: "/images/portfolio/khaitan-co.webp",
     },
     {
+        name: "TuPearl Cafe",
+        category: "Cafe",
+        url: "https://www.tupearl.cafe/",
+        image: "/images/portfolio/tupearl-cafe.webp",
+    },
+    {
         name: "Mega Shop Nepal",
         category: "E-commerce",
         url: "https://megashopnepal.com/",
@@ -82,26 +91,20 @@ export const websites = [
     },
 ];
 
+// Confidential projects are not listed here (see scripts/publish-private.mjs); these only count them.
+export const confidentialWebsites = 2;
+export const confidentialSoftware = 4;
+
 export const software = [
     {
-        client: "Naasa Securities",
-        name: "TradeFlow",
-        type: "Inter-company accounting",
+        client: "TuPearl Cafe",
+        name: "Restaurant Management",
+        type: "Restaurant POS with mobile app",
         description:
-            "Internal system that handles accounts between Naasa's group companies: inter-company transactions, settlements and reconciliation in one place instead of spreadsheets.",
-        tags: ["Accounting", "Finance", "Internal tool"],
-        url: "",
-        image: "/images/portfolio/tradeflow.webp",
-    },
-    {
-        client: "Naasa Securities",
-        name: "NAASA X",
-        type: "Stock trading platform",
-        description:
-            "Online trading platform for NEPSE investors on web and mobile, with real-time market data, chart-based order placement, self-service collateral deposit and withdrawal, watchlists and in-app support.",
-        tags: ["Fintech", "Web", "Mobile"],
-        url: "https://release.naasasecurities.com.np/",
-        image: "/images/portfolio/naasa-x.webp",
+            "Restaurant management software with a companion app: table and takeaway orders, send to kitchen, billing with VAT, menu, expenses and credit tracking.",
+        tags: ["Restaurant", "POS", "Mobile app"],
+        url: "https://www.tupearl.cafe/",
+        image: "/images/portfolio/tupearl-pos.webp",
     },
     {
         client: "KK Mart",
@@ -152,26 +155,6 @@ export const software = [
         tags: ["Mobile app", "Accounting", "Loyalty"],
         url: "",
         image: "/images/portfolio/lions-325l.webp",
-    },
-    {
-        client: "Mero School",
-        name: "Learning Platform",
-        type: "App and LMS development",
-        description:
-            "Mobile app and learning system for an online education platform with video courses for school, college and skill-based learning.",
-        tags: ["EdTech", "Mobile app", "LMS"],
-        url: "https://apps.apple.com/app/id1581089279",
-        image: "/images/portfolio/mero-school.webp",
-    },
-    {
-        client: "Mero Lagani",
-        name: "App Support",
-        type: "Ongoing app support",
-        description:
-            "Maintenance and support for the Mero Lagani NEPSE app, which gives investors portfolio tracking, market data and daily newsletters.",
-        tags: ["Fintech", "Support"],
-        url: "https://merolagani.com/",
-        image: "/images/portfolio/mero-lagani.webp",
     },
     {
         client: "Swoham",

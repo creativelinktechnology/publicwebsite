@@ -1,0 +1,29 @@
+.admin { padding-top: calc(var(--section) + var(--header)); }
+.admin input, .admin select {
+    min-height: 54px;
+    padding: 0 14px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+}
+.admin-login { display: flex; flex-direction: column; gap: 14px; max-width: 420px; }
+.admin-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px; margin-bottom: 32px; }
+.admin-top h2 { margin-right: auto; }
+.admin-new { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.admin-new label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.admin-new label:first-child { flex: 1 1 260px; }
+.admin-error { min-height: 1.6em; margin: 10px 0; color: var(--red); }
+.admin-created { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 28px; padding: 20px 24px; border-radius: 12px; background: var(--mist); }
+.admin-created p { flex: 1 1 100%; }
+.admin-created code { font-size: 1.5rem; letter-spacing: 0.04em; user-select: all; }
+.admin-table { overflow-x: auto; }
+.admin table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.admin th, .admin td { padding: 14px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.admin td small { display: block; color: var(--muted); white-space: nowrap; }
+.admin summary { cursor: pointer; font-weight: 600; }
+.admin-status { padding: 3px 10px; border-radius: 100px; font-weight: 600; font-size: 0.85rem; background: var(--mist); color: var(--muted); }
+.admin-status.is-active { background: var(--green); color: var(--white); }
+.admin-actions { white-space: nowrap; }
+.admin-actions button { margin-right: 14px; text-decoration: underline; }

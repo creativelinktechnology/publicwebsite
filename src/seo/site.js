@@ -31,7 +31,7 @@ const organization = {
         addressLocality: 'Kathmandu',
         addressCountry: 'NP',
     },
-    areaServed: ['Nepal', 'Australia'],
+    areaServed: ['Nepal', 'Australia', 'United Arab Emirates'],
     sameAs: [SITE.facebook],
     knowsAbout: [
         'Software development',
@@ -66,7 +66,7 @@ const pages = {
     '/portfolio': {
         title: 'Our Work: Websites & Custom Software in Nepal | Creative Link',
         description:
-            'Websites and custom software built by Creative Link Technology: trading platforms, accounting, CRM, POS and learning apps for clients in Nepal and Australia.',
+            'Websites and custom software built by Creative Link Technology: trading platforms, accounting, CRM, POS and learning apps for clients in Nepal, Australia and the UAE.',
         crumb: 'Portfolio',
     },
     '/about': {
@@ -135,6 +135,8 @@ export function getSeo(pathname) {
     }
 
     const page = pages[path];
+    // Private page: kept out of search results and the sitemap.
+    if (path === '/admin') return { path, title: 'Admin | Creative Link Technology', description: '', noindex: true };
     if (!page) {
         return {
             path,

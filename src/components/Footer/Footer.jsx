@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Mail, Phone } from 'lucide-react';
 import './Footer.css';
 import Button from '../ui/Button';
 import { company } from '../../data/company';
@@ -18,8 +19,16 @@ const Footer = () => (
             <div className="footer-brand">
                 <img src="/logo.png" alt="Creative Link Technology" width="260" height="43" loading="lazy" />
                 <p>Software, websites and mobile apps from Bagbazar, Kathmandu.</p>
-                <a href={company.tel} className="footer-big">{company.phone}</a>
-                <a href={`mailto:${company.email}`}>{company.email}</a>
+                <div className="footer-contact">
+                    <a href={company.tel} className="btn btn-sun">
+                        <Phone size={18} aria-hidden="true" />
+                        Call us
+                    </a>
+                    <a href={`mailto:${company.email}`} className="btn btn-line">
+                        <Mail size={18} aria-hidden="true" />
+                        Email us
+                    </a>
+                </div>
                 <a href={company.map} target="_blank" rel="noopener noreferrer">{company.address}</a>
             </div>
 

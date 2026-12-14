@@ -1,0 +1,3 @@
+# Keeps local secrets and confidential files out of command-line deployments.
+private
+.env*

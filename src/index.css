@@ -21,6 +21,7 @@
     --gutter: clamp(20px, 4vw, 40px);
     --section: clamp(72px, 10vw, 136px);
     --radius: 6px;
+    --header: 76px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }

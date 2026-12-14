@@ -9,12 +9,6 @@ const testimonials = [
         quote: "",
         name: "",
         role: "",
-        company: "Naasa Securities",
-    },
-    {
-        quote: "",
-        name: "",
-        role: "",
         company: "Future Generation Nepal",
     },
     {
@@ -22,12 +16,6 @@ const testimonials = [
         name: "",
         role: "",
         company: "Lions Clubs District 325 L",
-    },
-    {
-        quote: "",
-        name: "",
-        role: "",
-        company: "Mero School",
     },
     {
         quote: "",

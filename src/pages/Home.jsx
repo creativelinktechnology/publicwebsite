@@ -4,18 +4,21 @@ import { ArrowUpRight } from 'lucide-react';
 import './Home.css';
 import Button from '../components/ui/Button';
 import ScreenshotFrame from '../components/ScreenshotFrame/ScreenshotFrame';
+import Minimalism from '../components/Minimalism/Minimalism';
 import Timeline from '../components/Timeline/Timeline';
 import { services } from '../data/services';
-import { websites, software } from '../data/projects';
+import { websites, software, confidentialWebsites, confidentialSoftware } from '../data/projects';
 import { company, clientLogos } from '../data/company';
 import { posts } from '../data/blog';
 import testimonials from '../data/testimonials';
 
+const heroServices = [['software', 'Software'], ['web', 'Websites'], ['apps', 'Mobile apps'], ['marketing', 'Marketing']];
+
 const selected = [
-    websites.find((w) => w.name === 'Naasa Securities'),
+    websites.find((w) => w.name === 'Fatafat Sewa'),
     websites.find((w) => w.name === 'Yantra Legal'),
-    websites.find((w) => w.name === 'Blissful Himalayas'),
-    websites.find((w) => w.name === 'Mega Shop Nepal'),
+    websites.find((w) => w.name === 'TuPearl Cafe'),
+    websites.find((w) => w.name === 'Global TV Khabar'),
 ];
 
 const reasons = [
@@ -28,14 +31,14 @@ const reasons = [
 const facts = [
     ['1.2M+', 'users have interacted with websites built by us'],
     ['$3M', "in funding raised by start-ups we've worked with"],
-    [`${websites.length}+`, 'client websites live'],
-    [`${software.length}+`, 'custom software projects'],
+    [`${websites.length + confidentialWebsites}+`, 'client websites live'],
+    [`${software.length + confidentialSoftware}+`, 'custom software projects'],
 ];
 
 const quotes = testimonials.filter((t) => t.quote.trim());
 
 const Hero = () => (
-    <section className="hero section-ink">
+    <section className="hero">
         <div className="wrap hero-copy">
             <h1>
                 We drive <em>growth</em> to your business
@@ -46,11 +49,20 @@ const Hero = () => (
                 strategy to execution, we drive growth.
             </p>
             <div className="hero-actions">
-                <Button href={company.whatsapp} target="_blank" rel="noopener noreferrer">Book a demo</Button>
+                <Button href={company.whatsapp} variant="ink" target="_blank" rel="noopener noreferrer">Book a demo</Button>
                 <Button href={company.tel} variant="line" aria-label={`Call us on ${company.phone}`}>Call Us</Button>
             </div>
         </div>
-        <div className="stripes" aria-hidden="true" />
+        <ul className="wrap hero-services">
+            {heroServices.map(([id, label]) => (
+                <li key={id}>
+                    <Link to={`/services#${id}`}>
+                        {React.createElement(services.find((x) => x.id === id).icon, { size: 22, strokeWidth: 1.6, 'aria-hidden': true })}
+                        {label}
+                    </Link>
+                </li>
+            ))}
+        </ul>
     </section>
 );
 
@@ -95,8 +107,8 @@ const Home = () => (
                 <div className="head">
                     <h2>Work that is live and in use</h2>
                     <p>
-                        Stockbrokers, law firms, trekking companies and online stores in Nepal and
-                        Australia. <Link to="/portfolio" className="text-link">View all projects</Link>
+                        Stockbrokers, law firms, logistics firms and online stores in Nepal,
+                        Australia and the UAE.
                     </p>
                 </div>
                 <div className="work-grid">
@@ -110,8 +122,13 @@ const Home = () => (
                         </a>
                     ))}
                 </div>
+                <div className="work-more">
+                    <Button to="/portfolio" variant="ink">View all works</Button>
+                </div>
             </div>
         </section>
+
+        <Minimalism />
 
         <section className="facts">
             <dl className="wrap">

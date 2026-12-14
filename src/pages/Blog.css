@@ -29,8 +29,8 @@
 .post-aside a { display: block; padding: 14px 0; border-top: 1px solid var(--line); font-weight: 500; line-height: 1.4; }
 .post-aside a:hover { color: var(--green); }
 
-.post-crumb { font-size: 0.95rem; color: var(--muted-on-ink); }
-.post-crumb a:hover { color: var(--sun); }
+.post-crumb { font-size: 0.95rem; color: var(--muted); }
+.post-crumb a:hover { color: var(--green); }
 
 @media (max-width: 960px) {
     .post-body { grid-template-columns: minmax(0, 1fr); }

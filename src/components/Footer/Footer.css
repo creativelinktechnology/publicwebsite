@@ -22,14 +22,12 @@
 .footer-grid h3 { font-size: 1.05rem; letter-spacing: 0; margin-bottom: 10px; }
 .footer-grid a, .footer-grid p { color: var(--muted-on-ink); overflow-wrap: anywhere; }
 .footer-grid a:hover { color: var(--sun); }
-.footer-grid .footer-big {
-    margin-top: 14px;
-    font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    font-weight: 700;
-    color: var(--white);
-}
-.footer-legal { background: var(--green); padding: 4px 0 22px; font-size: 0.9rem; }
+.footer-contact { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 10px; }
+.footer-grid .footer-contact .btn { border-radius: 100px; }
+.footer-grid .footer-contact .btn-sun { color: var(--ink); }
+.footer-grid .footer-contact .btn-sun:hover { color: var(--ink); }
+.footer-grid .footer-contact .btn-line { color: var(--white); }
+.footer-legal { background: var(--green); padding: 4px 0 92px; font-size: 0.9rem; }
 
 @media (max-width: 860px) {
     .footer-grid { grid-template-columns: 1fr; }

@@ -37,12 +37,12 @@ const AboutPage = () => (
                         Solving those problems is now the core of what we do. Today we build trading
                         platforms for stockbrokers, accounting and CRM systems for NGOs and businesses,
                         POS for retail stores and learning apps for students, alongside websites for
-                        clients in Nepal and Australia.
+                        clients in Nepal, Australia and the UAE.
                     </p>
                     <dl className="story-numbers">
                         <div><dt>client websites live</dt><dd>{websites.length}+</dd></div>
                         <div><dt>custom software projects</dt><dd>{software.length}+</dd></div>
-                        <div><dt>countries served</dt><dd>2</dd></div>
+                        <div><dt>countries served</dt><dd>3</dd></div>
                     </dl>
                 </div>
             </div>

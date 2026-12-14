@@ -1,4 +1,10 @@
-.page-header { background: var(--ink); color: var(--white); }
+.page-header {
+    padding-top: var(--header);
+    background:
+        radial-gradient(48rem 26rem at 0% 0%, rgba(0, 173, 239, 0.18), transparent 70%),
+        radial-gradient(44rem 24rem at 100% 0%, rgba(253, 184, 18, 0.18), transparent 70%),
+        var(--white);
+}
 .page-header-grid {
     display: grid;
     grid-template-columns: 1.3fr 0.7fr;
@@ -9,7 +15,7 @@
 }
 .page-header h1 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); line-height: 0.98; }
 .page-header-side { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
-.page-header p { color: var(--muted-on-ink); font-size: 1.15rem; }
+.page-header p { color: var(--muted); font-size: 1.15rem; }
 
 @media (max-width: 860px) {
     .page-header-grid { grid-template-columns: 1fr; }

@@ -28,6 +28,7 @@ for (const url of routes) {
     await writePage(url, url === '/' ? 'index.html' : `${url.slice(1)}.html`);
 }
 await writePage('/404', '404.html');
+await writePage('/admin', 'admin.html');
 
 const lastmod = (url) => {
     const post = posts.find((p) => `/blog/${p.slug}` === url);
